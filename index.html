@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbie Doll House</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Selection Screen -->
+        <div id="selectionScreen" class="screen active">
+            <div class="selection-container">
+                <h1>Welcome to the Doll House</h1>
+                <p>Who are you?</p>
+                <div class="button-group">
+                    <button class="select-btn" data-character="nyanesh">Nyanesh</button>
+                    <button class="select-btn" data-character="ishita">Ishita</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main House Screen -->
+        <div id="mainScreen" class="screen">
+            <div class="container">
+                <!-- Left Side Buttons -->
+                <div class="button-panel">
+                    <button class="action-btn" data-action="wave">👋 Wave</button>
+                    <button class="action-btn" data-action="handshake">🤝 Handshake</button>
+                    <button class="action-btn" data-action="highfive">✋ High Five</button>
+                    <button class="action-btn" data-action="slap">👊 Slap</button>
+                    <button class="action-btn" data-action="hug">🤗 Hug</button>
+                    <button class="action-btn" data-action="cheek-kiss">💋 Kiss Cheek</button>
+                    <button class="action-btn" data-action="nose-kiss">😘 Kiss Nose</button>
+                    <button class="action-btn" data-action="hold-hands">🤲 Hold Hands</button>
+                    <button class="action-btn" data-action="dance">💃 Dance</button>
+                </div>
+
+                <!-- 3D Scene Container -->
+                <div class="scene-container" id="sceneContainer"></div>
+
+                <!-- Character Info -->
+                <div class="info-panel">
+                    <p id="characterName" class="character-info"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/scene.js"></script>
+    <script src="js/characters.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
