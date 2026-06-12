@@ -5,7 +5,7 @@ let houseGroup, girlModel, boyModel;
 function initScene(container) {
     // Scene
     scene = new THREE.Scene();
-    scene.background = null;
+    scene.background = new THREE.Color(0xfae8f1);
 
     // Camera
     const width = container.clientWidth;
@@ -15,15 +15,16 @@ function initScene(container) {
     camera.lookAt(0, 1, 0);
 
     // Renderer
-    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
     renderer.setSize(width, height);
     renderer.setPixelRatio(window.devicePixelRatio);
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFShadowShadowMap;
+    container.innerHTML = '';
     container.appendChild(renderer.domElement);
 
     // Lighting
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.9);
     scene.add(ambientLight);
 
     const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
@@ -77,16 +78,19 @@ function createHouse() {
     backWall.receiveShadow = true;
     houseGroup.add(backWall);
 
-    // Roof (Left)
+    // Roof (Triangle shape - Left)
     const roofLeftGeometry = new THREE.BufferGeometry();
     const roofLeftVertices = new Float32Array([
-        -2.5, 3, -2, 0, 4, -2, 0, 3, -2
+        -2.5, 3, -2,     // left bottom
+        0, 4, -2,          // top center
+        0, 3, -2           // middle center
     ]);
     roofLeftGeometry.setAttribute('position', new THREE.BufferAttribute(roofLeftVertices, 3));
     roofLeftGeometry.computeVertexNormals();
     const roofMaterial = new THREE.MeshStandardMaterial({
         color: 0xb8886f,
-        roughness: 0.5
+        roughness: 0.5,
+        side: THREE.DoubleSide
     });
     const roofLeft = new THREE.Mesh(roofLeftGeometry, roofMaterial);
     roofLeft.castShadow = true;
@@ -96,7 +100,9 @@ function createHouse() {
     // Roof (Right)
     const roofRightGeometry = new THREE.BufferGeometry();
     const roofRightVertices = new Float32Array([
-        2.5, 3, -2, 0, 4, -2, 0, 3, -2
+        2.5, 3, -2,      // right bottom
+        0, 4, -2,         // top center
+        0, 3, -2          // middle center
     ]);
     roofRightGeometry.setAttribute('position', new THREE.BufferAttribute(roofRightVertices, 3));
     roofRightGeometry.computeVertexNormals();
@@ -128,6 +134,7 @@ function createCharacters() {
 
 function onWindowResize() {
     const container = document.getElementById('sceneContainer');
+    if (!container) return;
     const width = container.clientWidth;
     const height = container.clientHeight;
 
